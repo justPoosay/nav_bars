@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "783823525977",
+    "project_id": "nav-bars",
+    "storage_bucket": "nav-bars.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:783823525977:android:47b114a75c8de4d65f3948",
+        "android_client_info": {
+          "package_name": "com.example.nav_bars"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKgtx2nrlbR8Ia3iHNgoxuNHKTYPdBLIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

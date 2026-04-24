@@ -4,15 +4,18 @@ import 'package:nav_bars/l10n/app_localizations.dart';
 import 'package:nav_bars/style/app_theme.dart';
 //screens
 import 'package:nav_bars/screens/routes.dart';
-//storage
-import 'package:shared_preferences/shared_preferences.dart';
+//firebase packages
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final prefs = await SharedPreferences.getInstance();
-  final String? email = prefs.getString('email');
-  final String initialRoute = email != null ? AppRoutes.home : AppRoutes.login;
-
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  
+  final user = FirebaseAuth.instance.currentUser;
+  final String initialRoute = user != null ? '/home' : '/login';
+  
   runApp(MainApp(initialRoute: initialRoute));
 }
 

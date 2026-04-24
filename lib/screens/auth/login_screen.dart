@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nav_bars/l10n/app_localizations.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,6 +11,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -49,6 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     TextFormField(
+                      controller: _passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.password,
@@ -65,15 +67,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     FilledButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          _saveUserLogged(_emailController);
-                          Navigator.pushReplacementNamed(context, '/home');
-                        }
-                      },
+                      onPressed: _login,
                       child: Text(
                         AppLocalizations.of(context)!.login,
                       ),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pushNamed(context, '/register'),
+                      child: const Text("Nie masz konta? Zarejestruj się"),
                     ),
                   ],
                 ),
@@ -85,11 +86,18 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _saveUserLogged(TextEditingController emailController) async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    prefs.setString('email', emailController.text);
-
-    //debugPrint(prefs.getString('email'));
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      );
+      if (mounted) Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Błąd logowania')),
+      );
+    }
   }
 }

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:nav_bars/l10n/app_localizations.dart';
 import 'package:nav_bars/main.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:nav_bars/screens/pages/notifications_screen.dart';
+import 'package:nav_bars/screens/pages/password_security_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
-  SettingsScreen({super.key});
-
-  final _url = Uri.parse('https://flutter.dev');
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +14,7 @@ class SettingsScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
           child: Text(
             AppLocalizations.of(context)!.account,
             style: TextStyle(
@@ -29,18 +28,30 @@ class SettingsScreen extends StatelessWidget {
           title: Text(AppLocalizations.of(context)!.passwordAndSecurity),
           trailing: const Icon(Icons.chevron_right),
           onTap: () {
-            _launchUrl(_url);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const PasswordSecurityScreen(),
+              ),
+            );
           },
         ),
         ListTile(
           leading: const Icon(Icons.notifications_none),
           title: Text(AppLocalizations.of(context)!.notifications),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () {},
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NotificationsScreen(),
+              ),
+            );
+          },
         ),
         const Divider(height: 32),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
           child: Text(
             AppLocalizations.of(context)!.application,
             style: TextStyle(
@@ -118,8 +129,3 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-Future<void> _launchUrl(Uri url) async {
-  if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-    throw Exception('Could not launch $url');
-  }
-}

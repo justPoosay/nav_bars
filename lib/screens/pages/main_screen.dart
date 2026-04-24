@@ -83,12 +83,15 @@ class _MainScreenState extends State<MainScreen> {
                 iconColor: Color(data['colorValue']),
               );
 
-              return Dismissible(
-                key: ValueKey(doc.id),
-                onDismissed: (_) => _deletePost(doc.id),
-                child: CustomCardWidget(
-                  post: post,
-                  onDeletePressed: () => _deletePost(doc.id),
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: Dismissible(
+                  key: ValueKey(doc.id),
+                  onDismissed: (_) => _deletePost(doc.id),
+                  child: CustomCardWidget(
+                    post: post,
+                    onDeletePressed: () => _deletePost(doc.id),
+                  ),
                 ),
               );
             },

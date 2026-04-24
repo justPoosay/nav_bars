@@ -79,4 +79,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get add => 'Add';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get noNewNotifications => 'No new notifications';
+
+  @override
+  String get updatePassword => 'Update password';
 }

@@ -22,5 +22,12 @@
   "iconLabel": "Icon",
   "colorLabel": "Color",
   "cancel": "Cancel",
-  "add": "Add"
+  "add": "Add",
+  "navProfile": "Profile",
+  "navHome": "Home",
+  "navSettings": "Settings",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "noNewNotifications": "No new notifications",
+  "updatePassword": "Update password"
 }

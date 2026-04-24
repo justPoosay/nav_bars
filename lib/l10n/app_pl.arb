@@ -22,5 +22,12 @@
   "iconLabel": "Ikona",
   "colorLabel": "Kolor",
   "cancel": "Anuluj",
-  "add": "Dodaj"
+  "add": "Dodaj",
+  "navProfile": "Profil",
+  "navHome": "Strona główna",
+  "navSettings": "Ustawienia",
+  "currentPassword": "Obecne hasło",
+  "newPassword": "Nowe hasło",
+  "noNewNotifications": "Brak nowych powiadomień",
+  "updatePassword": "Zaktualizuj hasło"
 }

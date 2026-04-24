@@ -79,4 +79,25 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get add => 'Dodaj';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get navHome => 'Strona główna';
+
+  @override
+  String get navSettings => 'Ustawienia';
+
+  @override
+  String get currentPassword => 'Obecne hasło';
+
+  @override
+  String get newPassword => 'Nowe hasło';
+
+  @override
+  String get noNewNotifications => 'Brak nowych powiadomień';
+
+  @override
+  String get updatePassword => 'Zaktualizuj hasło';
 }

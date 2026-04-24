@@ -54,6 +54,16 @@ class _HomeScreenState extends State<HomeScreen>
     _tabController.animateTo(index);
   }
 
+  String _getAppTitle(BuildContext context) {
+    try {
+      final loc = AppLocalizations.of(context);
+      if (currentPageIndex == 0) return loc?.navProfile ?? 'Profile';
+      if (currentPageIndex == 1) return loc?.navHome ?? 'Home';
+      if (currentPageIndex == 2) return loc?.navSettings ?? 'Settings';
+    } catch (_) {}
+    return 'Home';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen>
         backgroundColor: Theme.of(context).colorScheme.surface,
       ),
 
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.homeScreen)),
+      appBar: AppBar(title: Text(_getAppTitle(context))),
 
       body: PageView(
         controller: _pageController,
